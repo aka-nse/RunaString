@@ -64,9 +64,10 @@ Utf8Index end = text.IncrementEnd();
 Utf8Index someIndex1 = text.GetIndexByRuneIndex(3);
 Utf8Index someIndex2 = text.GetIndexByRuneIndex(5);
 
+// following APIs are O(1).
 Rune someRune1 = text[someIndex1];
 text.TryGetRune(someIndex2, out Rune someRune2, out int codeUnitConsumed);
-
+Utf8String partOfText = text.Slice(RunaRange.Create(someRune1, someRune2));
 ```
 
 ## Concepts and Restrictions
@@ -164,8 +165,6 @@ constraints. By contrast, Span-based strings are `ref struct` types, but they
 impose no restrictions on the form of the underlying buffer. Memory-based
 strings always can be converted into Span-based strings.
 
+## License
 
-
-
-
-
+This library is provided under [Apache License v2](./LICENSE.txt).
