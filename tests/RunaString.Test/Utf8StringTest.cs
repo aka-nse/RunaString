@@ -23,23 +23,23 @@ public class Utf8StringTest
         Assert.Throws<ArgumentOutOfRangeException>(() =>
         {
             var memstr = test.GetMemoryString();
-            memstr.Slice(new Utf8Index(-1, 0), new Utf8Index(0, 0));
+            memstr.Slice(RunaRange.Create(new Utf8Index(-1, 0), new Utf8Index(0, 0)));
         });
         Assert.Throws<ArgumentOutOfRangeException>(() =>
         {
             var memstr = test.GetMemoryString();
-            memstr.Slice(new Utf8Index(memstr.BufferLength, 0), new Utf8Index(memstr.BufferLength + 1, 0));
+            memstr.Slice(RunaRange.Create(new Utf8Index(memstr.BufferLength, 0), new Utf8Index(memstr.BufferLength + 1, 0)));
         });
 
         Assert.Throws<ArgumentOutOfRangeException>(() =>
         {
             var spanstr = test.GetSpanString();
-            spanstr.Slice(new Utf8Index(-1, 0), new Utf8Index(0, 0));
+            spanstr.Slice(RunaRange.Create(new Utf8Index(-1, 0), new Utf8Index(0, 0)));
         });
         Assert.Throws<ArgumentOutOfRangeException>(() =>
         {
             var spanstr = test.GetSpanString();
-            spanstr.Slice(new Utf8Index(spanstr.BufferLength, 0), new Utf8Index(spanstr.BufferLength + 1, 0));
+            spanstr.Slice(RunaRange.Create(new Utf8Index(spanstr.BufferLength, 0), new Utf8Index(spanstr.BufferLength + 1, 0)));
         });
     }
 

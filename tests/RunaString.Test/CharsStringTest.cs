@@ -1,5 +1,3 @@
-using System.Text;
-
 namespace RunaString.Test;
 
 public class CharsStringTest
@@ -72,17 +70,17 @@ public class CharsStringTest
     public void Slice_ReturnsExpectedSubstring(string value, int start, int end, string expected)
     {
         var testCase = CharsTestCase.Create(value);
-
+        var range = RunaRange.Create(testCase.GetIndex(new(start)), testCase.GetIndex(new(end)));
         Assert.Equal(
             expected,
             testCase.GetMemoryString()
-                .Slice(testCase.GetIndex(new(start)), testCase.GetIndex(new(end)))
+                .Slice(range)
                 .ToString());
 
         Assert.Equal(
             expected,
             testCase.GetSpanString()
-                .Slice(testCase.GetIndex(new(start)), testCase.GetIndex(new(end)))
+                .Slice(range)
                 .ToString());
     }
 
