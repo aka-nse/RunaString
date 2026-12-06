@@ -141,7 +141,7 @@ public partial class RunaStringTest
     {
         {
             // int index of Rune slicing
-            var actual = value.Slice(start, end - start).ToString();
+            var actual = value.Slice(start..end).ToString();
             Assert.Equal(expected, actual);
         }
         {
@@ -167,7 +167,7 @@ public partial class RunaStringTest
                 }
                 ++i;
             }
-            var actual = value.Slice(startEnumerator.Index, endEnumerator.Index).ToString();
+            var actual = value.Slice(RunaRange.Create(startEnumerator.Index, endEnumerator.Index)).ToString();
             Assert.Equal(expected, actual);
         }
     }

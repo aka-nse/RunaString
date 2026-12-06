@@ -156,15 +156,17 @@ public readonly partial struct Utf8String
     #region slicing
 
     /// <inheritdoc />
-    public Utf8String Slice(int runeStart)
+    public Utf8String Slice(Index runeStart)
     {
-        var index = GetIndexByRuneIndex(runeStart);
+        var index = GetIndexByRuneIndex(runeStart.GetOffset(Buffer.Length));
         return new(Buffer.Slice(index.ByteIndex));
     }
 
     /// <inheritdoc />
-    public Utf8String Slice(int runeStart, int runeLength)
+    public Utf8String Slice(Range runeRange)
     {
+        var runeStart = runeRange.Start.GetOffset(GetRuneCount());
+        var runeLength = runeRange.End.GetOffset(GetRuneCount()) - runeStart;
         var (byteIndex, byteLength) = Utf8Helpers.GetSliceIndex(Buffer.Span, runeStart, runeLength);
         return new(Buffer.Slice(byteIndex, byteLength));
     }
@@ -178,11 +180,11 @@ public readonly partial struct Utf8String
     }
 
     /// <inheritdoc />
-    public Utf8String Slice(Utf8Index start, Utf8Index end)
+    public Utf8String Slice(RunaRange<Utf8Index> range)
     {
-        var byteStart = start.ByteIndex;
-        var byteLength = end.ByteIndex - start.ByteIndex;
-        Guard.WithIn(byteStart >= 0 && (uint)(byteStart + byteLength) <= (uint)Buffer.Length, nameof(start), "The specified range is out of bounds.");
+        var byteStart = range.Start.ByteIndex;
+        var byteLength = range.End.ByteIndex - range.Start.ByteIndex;
+        Guard.WithIn(byteStart >= 0 && (uint)(byteStart + byteLength) <= (uint)Buffer.Length, nameof(range), "The specified range is out of bounds.");
         return new(Buffer.Slice(byteStart, byteLength));
     }
 
@@ -436,15 +438,17 @@ public readonly ref partial struct Utf8SpanString
     #region slicing
 
     /// <inheritdoc />
-    public Utf8SpanString Slice(int runeStart)
+    public Utf8SpanString Slice(Index runeStart)
     {
-        var index = GetIndexByRuneIndex(runeStart);
+        var index = GetIndexByRuneIndex(runeStart.GetOffset(Buffer.Length));
         return DangerousFromSpan(Buffer.Slice(index.ByteIndex));
     }
 
     /// <inheritdoc />
-    public Utf8SpanString Slice(int runeStart, int runeLength)
+    public Utf8SpanString Slice(Range runeRange)
     {
+        var runeStart = runeRange.Start.GetOffset(GetRuneCount());
+        var runeLength = runeRange.End.GetOffset(GetRuneCount()) - runeStart;
         var (byteIndex, byteLength) = Utf8Helpers.GetSliceIndex(Buffer, runeStart, runeLength);
         return DangerousFromSpan(Buffer.Slice(byteIndex, byteLength));
     }
@@ -460,12 +464,12 @@ public readonly ref partial struct Utf8SpanString
     }
 
     /// <inheritdoc />
-    public Utf8SpanString Slice(Utf8Index start, Utf8Index end)
+    public Utf8SpanString Slice(RunaRange<Utf8Index> range)
     {
-        var byteStart = start.ByteIndex;
-        var byteLength = end.ByteIndex - start.ByteIndex;
+        var byteStart = range.Start.ByteIndex;
+        var byteLength = range.End.ByteIndex - range.Start.ByteIndex;
         Guard.WithIn(
-            byteStart >= 0 && (uint)(byteStart + byteLength) <= (uint)_length, nameof(start),
+            byteStart >= 0 && (uint)(byteStart + byteLength) <= (uint)_length, nameof(range),
             "The specified range is out of bounds.");
         return DangerousFromSpan(Buffer.Slice(byteStart, byteLength));
     }

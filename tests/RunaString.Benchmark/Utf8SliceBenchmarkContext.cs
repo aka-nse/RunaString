@@ -31,13 +31,13 @@ public class Utf8SliceBenchmarkContext
     {
         var str = Utf8String.DangerousFromUtf8(TestData.Bytes);
         var (start, end) = InternalHelpers.GetSliceIndex<Utf8String, Utf8MemoryEnumerator, Utf8Index>(str, TestData.RuneStart, TestData.RuneLength);
-        return str.Slice(start, end);
+        return str.Slice(RunaRange.Create(start, end));
     }
 
     [Benchmark]
     public Utf8String EscapeDecoding()
     {
         var str = Utf8String.DangerousFromUtf8(TestData.Bytes);
-        return str.Slice(TestData.RuneStart, TestData.RuneLength);
+        return str.Slice(TestData.RuneStart..(TestData.RuneStart + TestData.RuneLength));
     }
 }

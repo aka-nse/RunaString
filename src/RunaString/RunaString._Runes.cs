@@ -93,20 +93,24 @@ public readonly partial struct RunesString(ReadOnlyMemory<Rune> source)
     #region slicing
 
     /// <inheritdoc />
-    public RunesString Slice(int runeStart) =>
-        new(Source.Slice(runeStart));
+    public RunesString Slice(Index runeStart) =>
+        new(Source.Slice(runeStart.GetOffset(GetRuneCount())));
 
     /// <inheritdoc />
-    public RunesString Slice(int runeStart, int runeLength) =>
-        new(Source.Slice(runeStart, runeLength));
+    public RunesString Slice(Range runeRange)
+    {
+        var runeStart = runeRange.Start.GetOffset(GetRuneCount());
+        var runeLength = runeRange.End.GetOffset(GetRuneCount()) - runeStart;
+        return new(Source.Slice(runeStart, runeLength));
+    }
 
     /// <inheritdoc />
     public RunesString Slice(RunesIndex start) =>
         new(Source.Slice(start.RuneIndex));
 
     /// <inheritdoc />
-    public RunesString Slice(RunesIndex start, RunesIndex end) =>
-        new(Source.Slice(start.RuneIndex, end.RuneIndex - start.RuneIndex));
+    public RunesString Slice(RunaRange<RunesIndex> range) =>
+        new(Source.Slice(range.Start.RuneIndex, range.End.RuneIndex - range.Start.RuneIndex));
 
     #endregion
 
@@ -304,20 +308,24 @@ public readonly ref partial struct RunesSpanString(ReadOnlySpan<Rune> source)
     #region slicing
 
     /// <inheritdoc />
-    public RunesSpanString Slice(int runeStart) =>
-        new(Source.Slice(runeStart));
+    public RunesSpanString Slice(Index runeStart) =>
+        new(Source.Slice(runeStart.GetOffset(GetRuneCount())));
 
     /// <inheritdoc />
-    public RunesSpanString Slice(int runeStart, int runeLength) =>
-        new(Source.Slice(runeStart, runeLength));
+    public RunesSpanString Slice(Range runeRange)
+    {
+        var runeStart = runeRange.Start.GetOffset(GetRuneCount());
+        var runeLength = runeRange.End.GetOffset(GetRuneCount()) - runeStart;
+        return new(Source.Slice(runeStart, runeLength));
+    }
 
     /// <inheritdoc />
     public RunesSpanString Slice(RunesIndex start) =>
         new(Source.Slice(start.RuneIndex));
 
     /// <inheritdoc />
-    public RunesSpanString Slice(RunesIndex start, RunesIndex end) =>
-        new(Source.Slice(start.RuneIndex, end.RuneIndex - start.RuneIndex));
+    public RunesSpanString Slice(RunaRange<RunesIndex> range) =>
+        new(Source.Slice(range.Start.RuneIndex, range.End.RuneIndex - range.Start.RuneIndex));
 
     #endregion
 
