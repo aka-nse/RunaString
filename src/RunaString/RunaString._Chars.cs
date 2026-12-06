@@ -131,15 +131,17 @@ public readonly partial struct CharsString
     #region slice
 
     /// <inheritdoc />
-    public CharsString Slice(int runeStart)
+    public CharsString Slice(Index runeStart)
     {
-        var index = GetIndexByRuneIndex(runeStart);
+        var index = GetIndexByRuneIndex(runeStart.GetOffset(GetRuneCount()));
         return new(Source.Slice(index.CharIndex));
     }
 
     /// <inheritdoc />
-    public CharsString Slice(int runeStart, int runeLength)
+    public CharsString Slice(Range runeRange)
     {
+        var runeStart = runeRange.Start.GetOffset(GetRuneCount());
+        var runeLength = runeRange.End.GetOffset(GetRuneCount()) - runeStart;
         var (charIndex, charLength) = FileHelpers.GetSliceIndex(this, runeStart, runeLength);
         return new(Source.Slice(charIndex, charLength));
     }
@@ -149,8 +151,8 @@ public readonly partial struct CharsString
         new(Source.Slice(start.CharIndex));
 
     /// <inheritdoc />
-    public CharsString Slice(CharsIndex start, CharsIndex end) =>
-        new(Source.Slice(start.CharIndex, end.CharIndex - start.CharIndex));
+    public CharsString Slice(RunaRange<CharsIndex> range) =>
+        new(Source.Slice(range.Start.CharIndex, range.End.CharIndex - range.Start.CharIndex));
 
     #endregion
 
@@ -369,15 +371,17 @@ public readonly ref partial struct CharsSpanString
     #region slicing
 
     /// <inheritdoc />
-    public CharsSpanString Slice(int runeStart)
+    public CharsSpanString Slice(Index runeStart)
     {
-        var index = GetIndexByRuneIndex(runeStart);
+        var index = GetIndexByRuneIndex(runeStart.GetOffset(GetRuneCount()));
         return new(Source.Slice(index.CharIndex));
     }
 
     /// <inheritdoc />
-    public CharsSpanString Slice(int runeStart, int runeLength)
+    public CharsSpanString Slice(Range runeRange)
     {
+        var runeStart = runeRange.Start.GetOffset(GetRuneCount());
+        var runeLength = runeRange.End.GetOffset(GetRuneCount()) - runeStart;
         var (charIndex, charLength) = FileHelpers.GetSliceIndex(this, runeStart, runeLength);
         return new(Source.Slice(charIndex, charLength));
     }
@@ -387,8 +391,8 @@ public readonly ref partial struct CharsSpanString
         new(Source.Slice(start.CharIndex));
 
     /// <inheritdoc />
-    public CharsSpanString Slice(CharsIndex start, CharsIndex end) =>
-        new(Source.Slice(start.CharIndex, end.CharIndex - start.CharIndex));
+    public CharsSpanString Slice(RunaRange<CharsIndex> range) =>
+        new(Source.Slice(range.Start.CharIndex, range.End.CharIndex - range.Start.CharIndex));
 
     #endregion
 

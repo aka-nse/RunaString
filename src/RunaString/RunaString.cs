@@ -59,16 +59,15 @@ public interface IRunaStringBase<TSelf, TIndex>
     /// <param name="runeStart"></param>
     /// <returns></returns>
     /// <exception cref="ArgumentOutOfRangeException"></exception>
-    public TSelf Slice(int runeStart);
+    public TSelf Slice(Index runeStart);
 
     /// <summary>
     /// Returns a new <typeparamref name="TSelf" /> that is a slice of the current string, starting at the specified rune index and with the specified rune length.
     /// </summary>
-    /// <param name="runeStart"></param>
-    /// <param name="runeLength"></param>
+    /// <param name="runeRange"></param>
     /// <returns></returns>
     /// <exception cref="ArgumentOutOfRangeException"></exception>
-    public TSelf Slice(int runeStart, int runeLength);
+    public TSelf Slice(Range runeRange);
 
     /// <summary>
     /// Creates a new enumerator that iterates over the runes in the specified range of the source.
@@ -85,15 +84,14 @@ public interface IRunaStringBase<TSelf, TIndex>
     /// <summary>
     /// Creates a new enumerator that iterates over the runes in the specified range of the source.
     /// </summary>
-    /// <param name="start"></param>
-    /// <param name="end"></param>
+    /// <param name="range"></param>
     /// <returns></returns>
     /// <exception cref="ArgumentException">
     /// <para>Cannot slice between enumerators with different source buffers;</para>
     /// <para>- or -</para>
     /// <para>Start enumerator must be at an earlier position than end enumerator.</para>
     /// </exception>
-    public TSelf Slice(TIndex start, TIndex end);
+    public TSelf Slice(RunaRange<TIndex> range);
 
     /// <summary>
     /// Attempts to get the rune located at the specified index in the collection.
