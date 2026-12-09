@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.Build.NoTargets/3.7.134">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <BaseOutputPath>$([System.IO.Path]::GetTempPath())dotnet-build/$(MSBuildProjectName)/bin/</BaseOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include=".github/**/*.md" />
+    <None Include=".github/**/*.yml" />
+  </ItemGroup>
+</Project>
