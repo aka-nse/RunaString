@@ -7,12 +7,7 @@
     <File Path="LICENSE.txt" />
     <File Path="Measure-Coverage.ps1" />
     <File Path="README.md" />
-  </Folder>
-  <Folder Name="/etc/.github/">
-    <File Path=".github/copilot-instructions.md" />
-  </Folder>
-  <Folder Name="/etc/.github/workflows/">
-    <File Path=".github/workflows/dotnet-CI.yml" />
+    <Project Path=".github.shproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/RunaString.InternalGenerators/RunaString.InternalGenerators.csproj" Id="846a64f4-d560-440e-b999-a0bc7841ea56" />
